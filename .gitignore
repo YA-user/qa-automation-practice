@@ -1,0 +1,16 @@
+target/
+.idea/
+*.iml
+
+# Local secrets
+local.properties
+*.local.properties
+.env
+
+# Test runtime artifacts
+results/*.txt
+screenshots/
+build/
+
+# OS files
+.DS_Store
