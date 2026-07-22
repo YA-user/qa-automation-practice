@@ -15,8 +15,16 @@ public final class TestConfig {
         return PROPERTIES.getProperty(key);
     }
 
+    public static String getRequired(String key) {
+        String value = get(key);
+        if (value == null) {
+            throw new IllegalArgumentException("В конфиге нет значения для ключа: " + key);
+        }
+        return value;
+    }
+
     public static int getInt(String key) {
-        return Integer.parseInt(get(key));
+        return Integer.parseInt(getRequired(key));
     }
 
     public static String dadataToken() {
@@ -31,14 +39,14 @@ public final class TestConfig {
     private static Properties loadProperties() {
         Properties properties = new Properties();
         try (InputStream inputStream = TestConfig.class.getClassLoader()
-                .getResourceAsStream("testdata.properties")) {
+                .getResourceAsStream("config.properties")) {
             if (inputStream == null) {
-                throw new IllegalStateException("Файл testdata.properties не найден в src/test/resources");
+                throw new IllegalStateException("Файл config.properties не найден в src/test/resources");
             }
             properties.load(inputStream);
             return properties;
         } catch (IOException exception) {
-            throw new IllegalStateException("Не удалось прочитать testdata.properties", exception);
+            throw new IllegalStateException("Не удалось прочитать config.properties", exception);
         }
     }
 }
