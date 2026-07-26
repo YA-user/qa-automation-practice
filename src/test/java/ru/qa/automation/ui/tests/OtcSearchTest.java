@@ -36,6 +36,7 @@ class OtcSearchTest {
         List<Product> products = searchSteps.searchProductsOnFirstTwoPages(
                 TestConfig.getRequired("otc.base.url"),
                 TestConfig.getRequired("otc.search.query"),
+                TestConfig.getRequired("otc.search.slug"),
                 TestConfig.getRequired("otc.search.city")
         );
 

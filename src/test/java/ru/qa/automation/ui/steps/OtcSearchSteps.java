@@ -10,11 +10,10 @@ public class OtcSearchSteps {
 
     private final OtcSearchPage searchPage = new OtcSearchPage();
 
-    public List<Product> searchProductsOnFirstTwoPages(String baseUrl, String query, String city) {
+    public List<Product> searchProductsOnFirstTwoPages(String baseUrl, String query, String searchSlug, String city) {
         List<Product> products = new ArrayList<>();
 
-        searchPage.openMainPage(baseUrl)
-                .search(query, city);
+        searchPage.openSearchResults(baseUrl, query, searchSlug, city);
 
         products.addAll(searchPage.collectProductsFromCurrentPage());
         products.addAll(searchPage.goToSecondPage().collectProductsFromCurrentPage());
