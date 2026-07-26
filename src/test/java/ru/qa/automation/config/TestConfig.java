@@ -2,6 +2,8 @@ package ru.qa.automation.config;
 
 import java.io.IOException;
 import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
 import java.util.Properties;
 
 public final class TestConfig {
@@ -43,7 +45,7 @@ public final class TestConfig {
             if (inputStream == null) {
                 throw new IllegalStateException("Файл config.properties не найден в src/test/resources");
             }
-            properties.load(inputStream);
+            properties.load(new InputStreamReader(inputStream, StandardCharsets.UTF_8));
             return properties;
         } catch (IOException exception) {
             throw new IllegalStateException("Не удалось прочитать config.properties", exception);
